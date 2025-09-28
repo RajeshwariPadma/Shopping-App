@@ -19,12 +19,24 @@ import Foundation from "../assets/Foundation.jpg";
 import { useEffect, useState } from 'react';
 import CircularProgress from '@mui/material/CircularProgress';
 import CloseIcon from '@mui/icons-material/Close';
+import Button from '@mui/material/Button';
+import { FaPlus } from 'react-icons/fa';
+import { FaMinus } from 'react-icons/fa';
+import { FaCartPlus } from 'react-icons/fa';
+import {useNavigate} from "react-router-dom";
 
-export const Shopping = () => {
+export const Shopping = ({cart , setCart}) => {
+    const navigate = useNavigate();
    const [title, setTitle] = useState();
    const [loading , setLoading] = useState(false);
    const [users, setUsers] = useState();
    const [filteredData, setFilteredData] = useState([]);
+   const [addtocart , setAddtocart] = useState();
+   const [removefromcard , setRemovefromcard] = useState();
+   const [count , setCount] = useState(0);
+   const [price , setPrice] = useState();
+   //const [cart , setCart] = useState([]);
+  
 
     // const data = [
     //     {
@@ -127,6 +139,39 @@ export const Shopping = () => {
 
     const displayProducts = title? filteredData.length > 0 ? filteredData : [] : users?.products || [];
 
+      
+     const handleclickAddtocard = () => {
+        setCount(prev =>  (prev) += 1);
+        console.log(count);
+       };
+
+      
+    const removefromAddtocard = () => {
+            setCount(prev => (prev>0 ? prev-1 : 0));
+      console.log(count);
+    }
+     
+    const totalPrice = () => {
+        setPrice((id.price)*count);
+        console.log(price);
+    }
+    const savetocart= (products) => {
+       setCart((prevCart) => {
+        const existingItems = prevCart.find((item) => item.id === products.id);
+
+        if(existingItems) {
+            return prevCart.map((item) => item.id === products.id  ? {...item, quantity:item.quantity+1 } : item);
+
+        }
+        else 
+        {
+            return[...prevCart , {...products, quantity:1}];
+        }
+       });
+       
+    };
+
+    
     return(
         <Box sx={(theme) =>({
             [theme.breakpoints.down("sm")]: { marginTop:5 },
@@ -180,7 +225,8 @@ export const Shopping = () => {
                             cursor:"pointer", 
                             borderColor:"lightblack" ,
                             ':hover':{borderColor: "blue"}}}>
-                    </CloseIcon></Box>
+                    </CloseIcon>
+                    </Box> 
                
                 <SearchIcon onClick={search} sx={(theme) => ({
                     [theme.breakpoints.down("sm")] :{ 
@@ -195,6 +241,8 @@ export const Shopping = () => {
                         padding:1, 
                         borderRadius:50 , 
                         cursor: "pointer"}})}/>
+                <Box sx={{cursor:"pointer"}}><FaCartPlus onClick={() => navigate("/cart")} /></Box>
+                
             </Box>
             <Box sx={(theme) => ({
                     [theme.breakpoints.down("sm")]:{
@@ -282,7 +330,33 @@ export const Shopping = () => {
                                     <Typography sx={{
                                          cursor:"pointer" , 
                                          textAlign: "center",
-                                         ':hover':{fontWeight :"bold" , color:"blue"}}}>${device.price}</Typography>
+                                         ':hover':{fontWeight :"bold" , color:"blue"}}}>${device.price}
+                                    </Typography>
+                                    <Box  sx={{ display: "flex" , 
+                                              alignItems: "center" , 
+                                              justifyContent:"center",
+                                              padding: 2,
+                                               gap : 1
+                                              
+                                              }} >
+                                         
+                                        <Button onClick={() => savetocart(device)} variant="contained" sx={{fontSize: 13 , }}>
+                                       Add to cart 
+                                    </Button>
+                                    
+                                    {/* <Box 
+                                    sx={{border:1 , display: "flex" , justifyContent : "space-around" , padding: 0.5 , borderRadius: 5 , gap : 2
+                                        //  borderTopLeftRadius : 8 , borderTotRightRadius : 8 , borderBottomLeftRadius : 8 , borderBottomRightRadius : 8, 
+                                        // borderRadius:20 , padding : 0.7
+                                        }}
+                                    >
+                                    <FaMinus  onClick={ removefromAddtocard}   />
+                                    <Box>{count} </Box>
+                                    <FaPlus  onClick={ handleclickAddtocard} />     
+                                    </Box> */}
+                                    
+                                    </Box>
+                                    
                                 </CardContent>
                             </Box>
                             
