@@ -24,6 +24,7 @@ import { FaPlus } from 'react-icons/fa';
 import { FaMinus } from 'react-icons/fa';
 import { FaCartPlus } from 'react-icons/fa';
 import {useNavigate} from "react-router-dom";
+import LoginIcon from '@mui/icons-material/Login';
 
 export const Shopping = ({cart , setCart}) => {
     const navigate = useNavigate();
@@ -242,6 +243,7 @@ export const Shopping = ({cart , setCart}) => {
                         borderRadius:50 , 
                         cursor: "pointer"}})}/>
                 <Box sx={{cursor:"pointer"}}><FaCartPlus onClick={() => navigate("/cart")} /></Box>
+                <Box sx={{cursor:"pointer"}}><LoginIcon onClick={() => navigate("/singup")} /></Box>
                 
             </Box>
             <Box sx={(theme) => ({
